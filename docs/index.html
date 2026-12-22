@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinShield AI — Interactive Multi-Tenant B2B Tax &amp; Ledger Sandbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090b0f;
+      --sidebar: #0e1219;
+      --panel: #121721;
+      --panel-2: #181f2c;
+      --border: rgba(241, 245, 249, 0.09);
+      --border-strong: rgba(241, 245, 249, 0.22);
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+      --sky: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button, select { font: inherit; color: inherit; }
+
+    .app {
+      display: grid;
+      grid-template-columns: 256px 1fr;
+      min-height: 100vh;
+    }
+    @media (max-width: 920px) { .app { grid-template-columns: 1fr; } }
+
+    aside {
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+    .brand-name { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-tag { font-size: 10px; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border-strong); color: var(--muted); }
+
+    .tenant-box {
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .tenant-box label { display: block; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+    .tenant-box select {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .nav-btn:hover { background: var(--panel); }
+    .nav-btn.active {
+      background: var(--emerald-bg);
+      border-color: rgba(16, 185, 129, 0.38);
+      color: #34d399;
+      font-weight: 600;
+    }
+    .nav-btn small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; margin-top: 1px; }
+
+    .fx-box {
+      margin-top: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .fx-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--bg); padding: 3px; border-radius: 6px; }
+    .fx-btn { padding: 5px; font-size: 11px; border-radius: 4px; border: none; background: transparent; color: var(--muted); cursor: pointer; }
+    .fx-btn.active { background: var(--ink); color: var(--bg); font-weight: 600; }
+
+    .content { display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      padding: 14px 26px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .topbar-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip-link {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--panel-2);
+      font-size: 11.5px;
+    }
+
+    .page { padding: 24px 26px 40px; display: grid; gap: 20px; max-width: 1200px; }
+
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px; }
+    .kpi-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    .kpi-val { font-size: 23px; font-weight: 700; margin-top: 5px; }
+    .kpi-sub { font-size: 11.5px; color: var(--dim); margin-top: 3px; }
+
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .card-head {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel-2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .btn {
+      padding: 7px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--panel-2);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--sky); }
+    .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: rgba(255,255,255,0.02); }
+
+    .status { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 600; }
+    .status.ok { background: var(--emerald-bg); color: #34d399; }
+    .status.warn { background: var(--amber-bg); color: #fbbf24; }
+    .status.err { background: var(--rose-bg); color: #fb7185; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <span class="brand-name">FinShield <span class="mono" style="color:var(--emerald);font-size:12px;">AI</span></span>
+        <span class="brand-tag mono">RLS SANDBOX</span>
+      </div>
+
+      <div class="tenant-box">
+        <label class="mono" for="tenantSel">Multi-Tenant Context (RLS)</label>
+        <select id="tenantSel" onchange="switchTenant(this.value)">
+          <option value="grigota">Comercial Grigota S.R.L. (NIT 1028495023)</option>
+          <option value="andean">Andean Logistics S.A. (NIT 3049182011)</option>
+        </select>
+      </div>
+
+      <nav class="nav-list" aria-label="Modules">
+        <button type="button" class="nav-btn active" data-mod="treasury" onclick="setModule('treasury')">
+          Treasury &amp; Tax Shield
+          <small>VAT 13% · IT 3% · Audit Guard</small>
+        </button>
+        <button type="button" class="nav-btn" data-mod="inbox" onclick="setModule('inbox')">
+          XML &amp; Vision OCR Inbox
+          <small>$0 XML parser + Gemini fallback</small>
+        </button>
+        <button type="button" class="nav-btn" data-mod="recon" onclick="setModule('recon')">
+          Bank CSV &amp; QR Reconciliation
+          <small>Payer alias memory matching</small>
+        </button>
+        <button type="button" class="nav-btn" data-mod="ledger" onclick="setModule('ledger')">
+          Double-Entry General Ledger
+          <small>Deterministic Debit = Credit</small>
+        </button>
+      </nav>
+
+      <div class="fx-box">
+        <div class="mono" style="font-size:10.5px;color:var(--muted);text-transform:uppercase;">Dual-Currency Display</div>
+        <div class="fx-toggle mono">
+          <button type="button" id="fxBob" class="fx-btn active" onclick="setCurrency('BOB')">BOB (6.96)</button>
+          <button type="button" id="fxUsd" class="fx-btn" onclick="setCurrency('USD')">USD (13.00)</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="content">
+      <div class="topbar">
+        <div>
+          <strong id="topTenantName">Comercial Grigota S.R.L.</strong>
+          <span class="mono" id="topTenantNit" style="font-size:12px;color:var(--muted);margin-left:8px;">NIT 1028495023 · Deterministic Accounting Engine</span>
+        </div>
+        <div class="topbar-links mono">
+          <button type="button" class="chip-link" style="cursor:pointer;" onclick="exportCsv()">Export 23-Col RCV (.csv)</button>
+          <a class="chip-link" href="https://github.com/victoriosito/b2b-fintech-tax-automation" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="chip-link" href="https://victoriosito.github.io/" target="_blank" rel="noopener">Portfolio ↗</a>
+        </div>
+      </div>
+
+      <div class="page" id="pageContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    const TENANTS = {
+      grigota: {
+        name: 'Comercial Grigota S.R.L.',
+        nit: '1028495023',
+        docs: [
+          { inv: '#1042', party: 'Ferreteria El Sol S.R.L.', flow: 'SALE', channel: 'XML_SIAT ($0)', totalBob: 18500, baseBob: 18500, vatBob: 2405, status: 'POSTED', note: 'Valid buyer NIT' },
+          { inv: '#1043', party: 'Constructora Montero S.A.', flow: 'SALE', channel: 'XML_SIAT ($0)', totalBob: 32400, baseBob: 32400, vatBob: 4212, status: 'POSTED', note: 'Valid buyer NIT' },
+          { inv: '#4419', party: 'Importadora Industrial S.R.L.', flow: 'PURCHASE', channel: 'XML_SIAT ($0)', totalBob: 14200, baseBob: 14200, vatBob: 1846, status: 'POSTED', note: '100% deductible VAT credit' },
+          { inv: '#8821', party: 'Estacion Servicio Norte (Ley 317)', flow: 'PURCHASE', channel: 'GEMINI_VISION', totalBob: 1200, baseBob: 840, vatBob: 109.2, status: 'POSTED', note: '70% statutory fuel tax base' }
+        ],
+        bank: [
+          { id: 'BNK-01', date: '2026-11-18', desc: 'QR TRANSFER · SOL FERRETERIA', amountBob: 18500, match: 'Invoice #1042 (Exact + QR Alias)', reconciled: true },
+          { id: 'BNK-02', date: '2026-11-21', desc: 'ACH · R. MONTERO TREASURY', amountBob: 32400, match: 'Invoice #1043 (Memorized Third-Party QR Alias)', reconciled: false },
+          { id: 'BNK-03', date: '2026-11-22', desc: 'POS · ESTACION NORTE', amountBob: -1200, match: 'Invoice #8821 (Exact Amount & Date)', reconciled: false }
+        ]
+      },
+      andean: {
+        name: 'Andean Logistics S.A.',
+        nit: '3049182011',
+        docs: [
+          { inv: '#901', party: 'Agropecuaria Oriente S.R.L.', flow: 'SALE', channel: 'XML_SIAT ($0)', totalBob: 44000, baseBob: 44000, vatBob: 5720, status: 'POSTED', note: 'Freight contract' },
+          { inv: '#3104', party: 'Surtidor Diesel Sur (Ley 317)', flow: 'PURCHASE', channel: 'XML_SIAT ($0)', totalBob: 9500, baseBob: 6650, vatBob: 864.5, status: 'POSTED', note: '70% statutory fuel tax base' }
+        ],
+        bank: [
+          { id: 'BNK-11', date: '2026-11-19', desc: 'WIRE · AGROPECUARIA ORIENTE', amountBob: 44000, match: 'Invoice #901 (Exact Match)', reconciled: true }
+        ]
+      }
+    };
+
+    let activeTenant = 'grigota';
+    let activeMod = 'treasury';
+    let currency = 'BOB';
+
+    function fmt(bob) {
+      if (currency === 'BOB') return 'Bs. ' + bob.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return '$' + (bob / 13.0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function switchTenant(id) {
+      activeTenant = id;
+      const t = TENANTS[id];
+      document.getElementById('topTenantName').textContent = t.name;
+      document.getElementById('topTenantNit').textContent = `NIT ${t.nit} · Row-Level Security Isolated`;
+      render();
+    }
+
+    function setModule(m) {
+      activeMod = m;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-mod') === m));
+      render();
+    }
+
+    function setCurrency(c) {
+      currency = c;
+      document.getElementById('fxBob').classList.toggle('active', c === 'BOB');
+      document.getElementById('fxUsd').classList.toggle('active', c === 'USD');
+      render();
+    }
+
+    function simulateIngest(kind) {
+      const t = TENANTS[activeTenant];
+      if (kind === 'xml') {
+        t.docs.unshift({ inv: '#' + Math.floor(5000 + Math.random()*900), party: 'Suministros Tecnicos S.R.L.', flow: 'PURCHASE', channel: 'XML_SIAT ($0)', totalBob: 4600, baseBob: 4600, vatBob: 598, status: 'POSTED', note: 'Parsed deterministically in 3ms ($0 LLM cost)' });
+      } else if (kind === 'fuel') {
+        t.docs.unshift({ inv: '#' + Math.floor(7000 + Math.random()*900), party: 'Estacion Equipetrol (Fuel Ley 317)', flow: 'PURCHASE', channel: 'GEMINI_VISION', totalBob: 1000, baseBob: 700, vatBob: 91, status: 'POSTED', note: '70% tax base rule applied in code' });
+      } else if (kind === 'fraud') {
+        t.docs.unshift({ inv: '#ERR-99', party: 'Proveedor Con NIT Erroneo', flow: 'PURCHASE', channel: 'XML_SIAT ($0)', totalBob: 6800, baseBob: 0, vatBob: 0, status: 'BLOCKED', note: `Buyer NIT mismatch (expected ${t.nit}) — tax credit blocked` });
+      }
+      render();
+    }
+
+    function reconcileAll() {
+      TENANTS[activeTenant].bank.forEach(b => b.reconciled = true);
+      render();
+    }
+
+    function exportCsv() {
+      const t = TENANTS[activeTenant];
+      const header = 'Invoice,Counterparty,Flow,Channel,Total_BOB,Tax_Base_BOB,VAT_13_BOB,Status\n';
+      const rows = t.docs.map(d => `${d.inv},"${d.party}",${d.flow},"${d.channel}",${d.totalBob},${d.baseBob},${d.vatBob},${d.status}`).join('\n');
+      const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `RCV_Audit_${t.nit}.csv`;
+      a.click();
+    }
+
+    function render() {
+      const t = TENANTS[activeTenant];
+      const posted = t.docs.filter(d => d.status === 'POSTED');
+      const salesVat = posted.filter(d => d.flow === 'SALE').reduce((a, d) => a + d.vatBob, 0);
+      const purchVat = posted.filter(d => d.flow === 'PURCHASE').reduce((a, d) => a + d.vatBob, 0);
+      const salesTot = posted.filter(d => d.flow === 'SALE').reduce((a, d) => a + d.totalBob, 0);
+      const purchTot = posted.filter(d => d.flow === 'PURCHASE').reduce((a, d) => a + d.totalBob, 0);
+      const blocked = t.docs.filter(d => d.status === 'BLOCKED').length;
+      const reconPct = Math.round((t.bank.filter(b => b.reconciled).length / t.bank.length) * 100);
+
+      const kpiHtml = `
+        <div class="kpis">
+          <div class="kpi"><div class="kpi-lbl mono">Gross Billed Sales</div><div class="kpi-val mono">${fmt(salesTot)}</div><div class="kpi-sub">Output VAT (13%): ${fmt(salesVat)}</div></div>
+          <div class="kpi"><div class="kpi-lbl mono">Validated Tax Credit Shield</div><div class="kpi-val mono" style="color:#34d399;">${fmt(purchVat)}</div><div class="kpi-sub">Net VAT Payable: ${fmt(Math.max(0, salesVat - purchVat))}</div></div>
+          <div class="kpi"><div class="kpi-lbl mono">Bank &amp; QR Reconciliation</div><div class="kpi-val mono">${reconPct}%</div><div class="kpi-sub">${t.bank.filter(b=>b.reconciled).length}/${t.bank.length} statement lines matched</div></div>
+          <div class="kpi"><div class="kpi-lbl mono">Trial Balance Invariant</div><div class="kpi-val mono" style="color:#34d399;">Dr = Cr</div><div class="kpi-sub">${blocked} invalid NIT invoice(s) blocked</div></div>
+        </div>
+      `;
+
+      const el = document.getElementById('pageContainer');
+
+      if (activeMod === 'treasury' || activeMod === 'inbox') {
+        el.innerHTML = kpiHtml + `
+          <div class="card">
+            <div class="card-head">
+              <span>Simulate Document Ingestion &amp; Tax Audit Gate</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn primary" onclick="simulateIngest('xml')">+ Ingest Valid SIAT XML ($0 Cost)</button>
+                <button type="button" class="btn" onclick="simulateIngest('fuel')">+ Ingest Fuel Receipt (70% Ley 317)</button>
+                <button type="button" class="btn" onclick="simulateIngest('fraud')">+ Test Wrong-NIT Fraud Block</button>
+              </div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead><tr><th>Invoice</th><th>Counterparty</th><th>Flow</th><th>Channel</th><th>Total</th><th>Credit Base</th><th>VAT 13%</th><th>Audit Status</th></tr></thead>
+                <tbody>
+                  ${t.docs.map(d => `
+                    <tr>
+                      <td class="mono"><strong>${d.inv}</strong></td>
+                      <td><div><strong>${d.party}</strong></div><div style="font-size:11px;color:var(--muted);">${d.note}</div></td>
+                      <td class="mono">${d.flow}</td>
+                      <td class="mono">${d.channel}</td>
+                      <td class="mono">${fmt(d.totalBob)}</td>
+                      <td class="mono">${fmt(d.baseBob)}</td>
+                      <td class="mono">${fmt(d.vatBob)}</td>
+                      <td><span class="status mono ${d.status === 'POSTED' ? 'ok' : 'err'}">${d.status}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (activeMod === 'recon') {
+        el.innerHTML = kpiHtml + `
+          <div class="card">
+            <div class="card-head">
+              <span>Bank Statement CSV &amp; Third-Party QR Payer Alias Reconciliation</span>
+              <button type="button" class="btn primary" onclick="reconcileAll()">Approve All Alias &amp; Exact Matches</button>
+            </div>
+            <table>
+              <thead><tr><th>Tx ID</th><th>Date</th><th>Bank CSV Description</th><th>Amount</th><th>Engine Match Suggestion</th><th>Status</th></tr></thead>
+              <tbody>
+                ${t.bank.map(b => `
+                  <tr>
+                    <td class="mono">${b.id}</td>
+                    <td class="mono">${b.date}</td>
+                    <td class="mono">${b.desc}</td>
+                    <td class="mono">${fmt(b.amountBob)}</td>
+                    <td>${b.match}</td>
+                    <td><span class="status mono ${b.reconciled ? 'ok' : 'warn'}">${b.reconciled ? 'RECONCILED' : 'PENDING 1-CLICK'}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        const netRev = salesTot - salesVat;
+        const netExp = purchTot - purchVat;
+        const totalDr = salesTot + netExp + purchVat;
+        const totalCr = netRev + salesVat + purchTot;
+        el.innerHTML = kpiHtml + `
+          <div class="card">
+            <div class="card-head">
+              <span>Deterministic Double-Entry Trial Balance (Zero LLM Arithmetic)</span>
+              <span class="mono" style="color:#34d399;">VERIFIED BALANCED: ${fmt(totalDr)} == ${fmt(totalCr)}</span>
+            </div>
+            <table>
+              <thead><tr><th>PUC Code</th><th>Account Title</th><th>Debit</th><th>Credit</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">1.1.02.001</td><td>Commercial Bank &amp; QR Settlement Account</td><td class="mono">${fmt(salesTot)}</td><td class="mono">${fmt(purchTot)}</td></tr>
+                <tr><td class="mono">1.1.04.001</td><td>Deductible Input VAT Credit (13%)</td><td class="mono">${fmt(purchVat)}</td><td class="mono">${fmt(0)}</td></tr>
+                <tr><td class="mono">5.1.01.001</td><td>Operating Costs, Supplies &amp; Statutory Fuel Base</td><td class="mono">${fmt(netExp)}</td><td class="mono">${fmt(0)}</td></tr>
+                <tr><td class="mono">2.1.02.001</td><td>Output VAT Payable (13%)</td><td class="mono">${fmt(0)}</td><td class="mono">${fmt(salesVat)}</td></tr>
+                <tr><td class="mono">4.1.01.001</td><td>Operating B2B Sales Revenue (Net of VAT)</td><td class="mono">${fmt(0)}</td><td class="mono">${fmt(netRev)}</td></tr>
+                <tr style="background:var(--panel-2);font-weight:700;">
+                  <td class="mono">TOTAL</td><td>Trial Balance Check (Debit = Credit)</td><td class="mono" style="color:#34d399;">${fmt(totalDr)}</td><td class="mono" style="color:#34d399;">${fmt(totalCr)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

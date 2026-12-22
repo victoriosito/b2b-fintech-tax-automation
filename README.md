@@ -1,5 +1,6 @@
 # FinShield AI — Multi-Tenant B2B Tax, Accounting & QR Reconciliation SaaS
 
+[![Live Sandbox](https://img.shields.io/badge/LIVE_DEMO-Interactive_FinShield_Sandbox-10b981?style=for-the-badge)](https://victoriosito.github.io/b2b-fintech-tax-automation/)
 [![Next.js](https://img.shields.io/badge/Next.js-15.1-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
