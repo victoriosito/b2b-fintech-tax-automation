@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-label="FinShield AI B2B Tax & Reconciliation SaaS Preview">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="1120" height="620" rx="16" fill="#0b1120"/>
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="236" height="620" rx="16" fill="#0f172a"/>
+  <rect x="220" y="0" width="16" height="620" fill="#0f172a"/>
+  <rect x="236" y="0" width="1" height="620" fill="#1e293b"/>
+  <!-- Brand -->
+  <path d="M36 28L24 33V41C24 48 29 53.5 36 55.5C43 53.5 48 48 48 41V33L36 28Z" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="2"/>
+  <path d="M31 41.5L34.5 45L41 37.5" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="58" y="42" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="800">FinShield AI</text>
+  <text x="58" y="56" fill="#64748b" font-family="Inter,Arial,sans-serif" font-size="10">MULTI-TENANT B2B SAAS</text>
+  <!-- Tenant Selector -->
+  <rect x="18" y="76" width="200" height="52" rx="10" fill="#17233c" stroke="#253455"/>
+  <text x="30" y="98" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700">Comercial Grigota S.R.L.</text>
+  <text x="30" y="114" fill="#94a3b8" font-family="monospace" font-size="10">TAX ID 1028495023 · RLS</text>
+  <!-- Nav Items -->
+  <g font-family="Inter,Arial,sans-serif" font-size="12">
+    <rect x="18" y="148" width="200" height="38" rx="8" fill="#10b981" fill-opacity="0.16" stroke="#10b981"/>
+    <text x="34" y="172" fill="#34d399" font-weight="700">Treasury &amp; Tax Shield</text>
+    <text x="34" y="214" fill="#94a3b8">XML &amp; Vision OCR Inbox</text>
+    <text x="34" y="254" fill="#94a3b8">Bank &amp; QR Reconciliation</text>
+    <text x="34" y="294" fill="#94a3b8">General Ledger &amp; COA</text>
+  </g>
+  <rect x="18" y="520" width="200" height="76" rx="10" fill="#070d19" stroke="#1e293b"/>
+  <text x="32" y="544" fill="#38bdf8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700">FX Switch Live</text>
+  <text x="32" y="564" fill="#e2e8f0" font-family="monospace" font-size="11">BOB Official: 6.96</text>
+  <text x="32" y="582" fill="#94a3b8" font-family="monospace" font-size="10">USD Parallel: 13.00</text>
+
+  <!-- Main Content -->
+  <rect x="260" y="24" width="836" height="4" rx="2" fill="url(#accent)"/>
+  <text x="260" y="58" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800">Treasury, Tax Compliance &amp; Double-Entry Ledger</text>
+  <text x="260" y="78" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12">Hybrid Deterministic XML ($0 cost) + Gemini 2.5 Flash Multimodal OCR · PostgreSQL Row-Level Security</text>
+
+  <!-- KPI Cards -->
+  <g transform="translate(260,98)">
+    <rect width="198" height="92" rx="12" fill="#0f172a" stroke="#1e293b"/>
+    <text x="16" y="28" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11">NET VAT SHIELD (13%)</text>
+    <text x="16" y="60" fill="#34d399" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="800">$14,280</text>
+    <text x="16" y="78" fill="#64748b" font-family="Inter,Arial,sans-serif" font-size="10">Deterministic engine verified</text>
+
+    <rect x="212" width="198" height="92" rx="12" fill="#0f172a" stroke="#1e293b"/>
+    <text x="228" y="28" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11">AUTO-RECONCILED TXS</text>
+    <text x="228" y="60" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="800">94.2%</text>
+    <text x="228" y="78" fill="#38bdf8" font-family="Inter,Arial,sans-serif" font-size="10">CSV + QR payer alias memory</text>
+
+    <rect x="424" width="198" height="92" rx="12" fill="#0f172a" stroke="#1e293b"/>
+    <text x="440" y="28" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11">TRIAL BALANCE CHECK</text>
+    <text x="440" y="60" fill="#34d399" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="800">Dr = Cr</text>
+    <text x="440" y="78" fill="#64748b" font-family="Inter,Arial,sans-serif" font-size="10">Zero LLM arithmetic risk</text>
+
+    <rect x="636" width="200" height="92" rx="12" fill="#0f172a" stroke="#f59e0b"/>
+    <text x="652" y="28" fill="#fbbf24" font-family="Inter,Arial,sans-serif" font-size="11">PREVENTIVE TAX ALERTS</text>
+    <text x="652" y="60" fill="#fde68a" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="800">2 Blocked</text>
+    <text x="652" y="78" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10">Mismatched buyer Tax ID</text>
+  </g>
+
+  <!-- Architecture Pipeline Box -->
+  <rect x="260" y="212" width="836" height="168" rx="12" fill="#0f172a" stroke="#1e293b"/>
+  <text x="282" y="242" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700">Automated Accounting &amp; Tax Audit Pipeline</text>
+
+  <g font-family="Inter,Arial,sans-serif" font-size="11">
+    <rect x="282" y="262" width="180" height="96" rx="10" fill="#070d19" stroke="#38bdf8"/>
+    <text x="298" y="288" fill="#7dd3fc" font-weight="700">1. Multi-Modal Ingest</text>
+    <text x="298" y="308" fill="#cbd5e1">• SIAT XML ($0 cost)</text>
+    <text x="298" y="326" fill="#cbd5e1">• PDF / JPG / PNG</text>
+    <text x="298" y="344" fill="#cbd5e1">• WhatsApp Webhook</text>
+
+    <path d="M468 310H490" stroke="#64748b" stroke-width="2"/>
+    <rect x="494" y="262" width="180" height="96" rx="10" fill="#070d19" stroke="#10b981"/>
+    <text x="510" y="288" fill="#34d399" font-weight="700">2. Deterministic Rules</text>
+    <text x="510" y="308" fill="#cbd5e1">• VAT 13% &amp; IT 3%</text>
+    <text x="510" y="326" fill="#cbd5e1">• Fuel 70% Rule</text>
+    <text x="510" y="344" fill="#cbd5e1">• Tax ID Fraud Gate</text>
+
+    <path d="M680 310H702" stroke="#64748b" stroke-width="2"/>
+    <rect x="706" y="262" width="180" height="96" rx="10" fill="#070d19" stroke="#a78bfa"/>
+    <text x="722" y="288" fill="#c4b5fd" font-weight="700">3. Reconciliation</text>
+    <text x="722" y="308" fill="#cbd5e1">• Bank CSV Import</text>
+    <text x="722" y="326" fill="#cbd5e1">• QR Alias Memory</text>
+    <text x="722" y="344" fill="#cbd5e1">• 1-Click Approval</text>
+
+    <path d="M892 310H914" stroke="#64748b" stroke-width="2"/>
+    <rect x="918" y="262" width="156" height="96" rx="10" fill="#070d19" stroke="#f59e0b"/>
+    <text x="934" y="288" fill="#fbbf24" font-weight="700">4. Export &amp; Audit</text>
+    <text x="934" y="308" fill="#cbd5e1">• 23-Col RCV .xlsx</text>
+    <text x="934" y="326" fill="#cbd5e1">• Supabase RLS</text>
+    <text x="934" y="344" fill="#cbd5e1">• Journal Trigger</text>
+  </g>
+
+  <!-- Bottom Ledger Table Preview -->
+  <rect x="260" y="400" width="836" height="196" rx="12" fill="#0f172a" stroke="#1e293b"/>
+  <text x="282" y="430" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700">Recent Validated Documents &amp; Generated Double-Entry Entries</text>
+  <g font-family="Inter,Arial,sans-serif" font-size="11">
+    <rect x="282" y="446" width="792" height="28" rx="6" fill="#17233c"/>
+    <text x="298" y="464" fill="#94a3b8" font-weight="700">INVOICE</text>
+    <text x="380" y="464" fill="#94a3b8" font-weight="700">COUNTERPARTY</text>
+    <text x="610" y="464" fill="#94a3b8" font-weight="700">CHANNEL</text>
+    <text x="750" y="464" fill="#94a3b8" font-weight="700">AMOUNT (BOB)</text>
+    <text x="890" y="464" fill="#94a3b8" font-weight="700">STATUS</text>
+
+    <rect x="282" y="482" width="792" height="32" rx="6" fill="#0a1224"/>
+    <text x="298" y="502" fill="#e2e8f0" font-family="monospace">#1042</text>
+    <text x="380" y="502" fill="#f8fafc">Ferreteria El Sol S.R.L.</text>
+    <text x="610" y="502" fill="#38bdf8">XML_SIAT ($0)</text>
+    <text x="750" y="502" fill="#f8fafc" font-family="monospace">18,500.00</text>
+    <text x="890" y="502" fill="#34d399" font-weight="700">✓ POSTED</text>
+
+    <rect x="282" y="520" width="792" height="32" rx="6" fill="#0a1224"/>
+    <text x="298" y="540" fill="#e2e8f0" font-family="monospace">#1043</text>
+    <text x="380" y="540" fill="#f8fafc">Constructora Montero S.A.</text>
+    <text x="610" y="540" fill="#38bdf8">XML_SIAT ($0)</text>
+    <text x="750" y="540" fill="#f8fafc" font-family="monospace">32,400.00</text>
+    <text x="890" y="540" fill="#34d399" font-weight="700">✓ POSTED</text>
+
+    <rect x="282" y="558" width="792" height="30" rx="6" fill="#1f1708"/>
+    <text x="298" y="577" fill="#fde68a" font-family="monospace">#8821</text>
+    <text x="380" y="577" fill="#fef3c7">Fuel Station Ley 317 (70% Tax Base)</text>
+    <text x="610" y="577" fill="#fbbf24">GEMINI VISION</text>
+    <text x="750" y="577" fill="#fde68a" font-family="monospace">1,200.00</text>
+    <text x="890" y="577" fill="#fbbf24" font-weight="700">⚠ AUDITED</text>
+  </g>
+</svg>
